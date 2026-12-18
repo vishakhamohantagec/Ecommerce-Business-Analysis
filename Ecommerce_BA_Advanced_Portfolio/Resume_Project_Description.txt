@@ -1,0 +1,6 @@
+E-commerce Business Performance Analysis | Excel, SQL, Power BI (dashboard build in progress)
+- Analyzed a 2,400-row synthetic e-commerce dataset to assess revenue, profit, average order value, category, regional and channel performance.
+- Built an Excel executive scorecard with KPI summaries and trend/performance charts; authored MySQL 8 queries for data quality, MoM trends, customer segmentation and product ranking.
+- Prepared a Business Requirements Document, user stories, acceptance criteria and actionable recommendations for returns, cancellations and channel/category performance.
+
+IMPORTANT: Keep the Power BI skill wording only after you build the dashboard using the included DAX measures and specification. Do not claim business impact or percentage improvements; this is a synthetic practice case.

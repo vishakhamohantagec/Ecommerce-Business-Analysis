@@ -1,0 +1,50 @@
+-- Power BI DAX measures
+-- Import ecommerce_orders.csv and name the table ecommerce_orders.
+
+Delivered Revenue =
+CALCULATE(
+    SUM(ecommerce_orders[Revenue_INR]),
+    ecommerce_orders[Order_Status] = "Delivered"
+)
+
+Delivered Profit =
+CALCULATE(
+    SUM(ecommerce_orders[Profit_INR]),
+    ecommerce_orders[Order_Status] = "Delivered"
+)
+
+Delivered Orders =
+CALCULATE(
+    DISTINCTCOUNT(ecommerce_orders[Order_ID]),
+    ecommerce_orders[Order_Status] = "Delivered"
+)
+
+Average Order Value =
+DIVIDE([Delivered Revenue], [Delivered Orders])
+
+Profit Margin % =
+DIVIDE([Delivered Profit], [Delivered Revenue])
+
+Total Orders =
+DISTINCTCOUNT(ecommerce_orders[Order_ID])
+
+Returned Orders =
+CALCULATE(
+    DISTINCTCOUNT(ecommerce_orders[Order_ID]),
+    ecommerce_orders[Order_Status] = "Returned"
+)
+
+Cancelled Orders =
+CALCULATE(
+    DISTINCTCOUNT(ecommerce_orders[Order_ID]),
+    ecommerce_orders[Order_Status] = "Cancelled"
+)
+
+Return Rate % =
+DIVIDE([Returned Orders], [Total Orders])
+
+Cancellation Rate % =
+DIVIDE([Cancelled Orders], [Total Orders])
+
+-- For a proper time intelligence model, create a Date table,
+-- mark it as the Date table, and relate Date[Date] to Order_Date.
